@@ -1,0 +1,14 @@
+services:
+  server:
+    build: ./server
+    container_name: corp_server
+    restart: unless-stopped
+    volumes:
+      - ./data:/data
+    networks:
+      - corpnet
+
+networks:
+  corpnet:
+    external: true
+    name: corpnet
